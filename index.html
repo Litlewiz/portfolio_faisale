@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faisale DAMIBA – Spécialiste SIG & Télédétection | Ouagadougou, Burkina Faso</title>
+<meta name="description" content="Faisale DAMIBA, Chargé SIG Senior à ACTED/REACH (Ouagadougou). Spécialiste en gestion de l'information géospatiale, cartographie des risques, télédétection et opérations humanitaires au Sahel.">
+<meta property="og:title" content="Faisale DAMIBA – Spécialiste SIG & Télédétection">
+<meta property="og:description" content="Portfolio de Faisale DAMIBA, spécialiste SIG et télédétection à Ouagadougou.">
+<meta property="og:type" content="profile">
+<meta name="theme-color" content="#151515">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<!-- Phosphor Icons -->
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<link rel="stylesheet" href="style.css">
+
+<script>
+(function(){
+  var t = localStorage.getItem('theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Faisale DAMIBA",
+  "givenName": "Faisale",
+  "familyName": "DAMIBA",
+  "jobTitle": "Chargé SIG Senior",
+  "worksFor": { "@type": "Organization", "name": "ACTED / REACH" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Ouagadougou", "addressCountry": "BF" },
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "Université Joseph KI-ZERBO" },
+    { "@type": "CollegeOrUniversity", "name": "Université Norbert Zongo" }
+  ],
+  "knowsAbout": ["Systèmes d'information géographique", "Télédétection", "Cartographie des risques", "Analyse spatiale", "Action humanitaire", "Sahel"],
+  "sameAs": [
+    "https://www.linkedin.com/in/fa%C3%AFsale-damiba-61b555154/",
+    "https://github.com/Litlewiz",
+    "https://youtube.com/@techsig226",
+    "https://tech-gis.shinyapps.io/mon_portfolio/"
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#contenu" data-i18n="skip">Aller au contenu</a>
+
+<nav class="top" aria-label="Navigation principale">
+  <a class="brand" href="#accueil">Faisale DAMIBA</a>
+  <ul id="nav-list">
+    <li><a href="#accueil" data-tab="accueil" data-i18n="nav_accueil">Accueil</a></li>
+    <li><a href="#competences" data-tab="competences" data-i18n="nav_competences">Compétences</a></li>
+    <li><a href="#experience" data-tab="experience" data-i18n="nav_experience">Expérience</a></li>
+    <li><a href="#realisations" data-tab="realisations" data-i18n="nav_realisations">Réalisations</a></li>
+    <li><a href="#formation" data-tab="formation" data-i18n="nav_formation">Formation</a></li>
+    <li><a href="#contact" data-tab="contact" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="top-actions">
+    <button class="theme-toggle" type="button" aria-label="Basculer le thème sombre" title="Thème clair / sombre">
+      <i class="ph ph-moon"></i>
+    </button>
+    <button class="nav-toggle" type="button" aria-controls="nav-list" aria-expanded="false" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<main id="contenu">
+
+<!-- ============================== ACCUEIL ============================== -->
+<section id="accueil" class="panel">
+  <div class="hero">
+    <canvas id="terrain" aria-hidden="true"></canvas>
+
+    <div class="hero-in">
+      <div class="photo">
+        <span aria-hidden="true">FD</span>
+        <img src="images/mon_profil.jpg" alt="Photo de profil de Faisale DAMIBA" onerror="this.remove()">
+      </div>
+      <div class="hero-text">
+        <p class="coords"><i class="ph ph-map-pin"></i> 12,3714° N, 1,5197° O · Ouagadougou</p>
+        <!-- Titre sur une seule ligne -->
+        <h1>Faisale DAMIBA</h1>
+        <p class="role" data-i18n="hero_role">Spécialiste en SIG & Télédétection · Gestion de l'information géospatiale · Opérations humanitaires</p>
+
+        <div class="cta-row">
+          <!-- Bouton CV toujours visible -->
+          <a class="btn" href="cv-faisale-damiba.pdf" download><i class="ph ph-download-simple"></i> <span data-i18n="hero_cv">Télécharger mon CV</span></a>
+          <a class="btn btn--ghost" href="#realisations"><span data-i18n="hero_projects">Voir mes réalisations</span> <i class="ph ph-arrow-right"></i></a>
+        </div>
+
+        <ul class="socials">
+          <li><a href="https://www.linkedin.com/in/fa%C3%AFsale-damiba-61b555154/" rel="me" target="_blank"><i class="ph ph-linkedin-logo"></i> LinkedIn</a></li>
+          <li><a href="https://github.com/Litlewiz" rel="me" target="_blank"><i class="ph ph-github-logo"></i> GitHub</a></li>
+          <li><a href="https://youtube.com/@techsig226" rel="me" target="_blank"><i class="ph ph-youtube-logo"></i> YouTube</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=100082958875395" rel="me" target="_blank"><i class="ph ph-facebook-logo"></i> Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hero-foot">
+      <p class="readout" id="readout" aria-hidden="true">
+        <span class="readout-label" data-i18n="hero_altitude">Altitude</span>
+        <span class="readout-value" data-i18n="hero_readout">Chargement…</span>
+      </p>
+      <a class="scroll-hint" href="#competences" aria-label="Défiler vers les compétences">
+        <span data-i18n="hero_scroll">Défiler</span><i class="ph ph-arrow-down"></i>
+      </a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <p class="num"><i class="ph ph-user"></i> <span data-i18n="sec_about">01 / À propos</span></p>
+    <h2 data-i18n="sec_about_title">Je cartographie les risques au Sahel pour aider à décider.</h2>
+    <div class="cols">
+      <p data-i18n="sec_about_p1">Spécialiste en Systèmes d'Information Géographique (SIG), télédétection et gestion de l'information géospatiale, avec plus de trois années d'expérience dans le secteur humanitaire, notamment au sein d'ACTED/REACH Burkina Faso.</p>
+      <p data-i18n="sec_about_p2">J'interviens dans la conception, la mise en œuvre et la supervision d'activités SIG au service des opérations humanitaires : MSNA, suivi de la situation humanitaire (HSM), évaluations rapides (RNA) et projets de préparation face aux risques climatiques. J'accompagne les équipes terrain et coordonne la production de produits géospatiaux pour soutenir la prise de décision.</p>
+    </div>
+    <ul class="stats">
+      <li><strong>3</strong> <span data-i18n="stat_msna">éditions MSNA appuyées (2024-2026)</span></li>
+      <li><strong>7</strong> <span data-i18n="stat_villes">villes cartographiées</span></li>
+      <li><strong>1</strong> <span data-i18n="stat_app">application mobile développée</span></li>
+      <li><strong>1</strong> <span data-i18n="stat_article">article scientifique</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================== COMPÉTENCES ============================== -->
+<section id="competences" class="panel panel--clair">
+  <div class="wrap">
+    <p class="num"><i class="ph ph-cpu"></i> <span data-i18n="sec_skills">02 / Compétences</span></p>
+    <h2 data-i18n="sec_skills_title">Compétences techniques</h2>
+    <div class="skills">
+      <article class="skill-card">
+        <h3><i class="ph ph-map-trifold"></i> <span data-i18n="skills_gis">SIG et cartographie</span></h3>
+        <ul><li>QGIS (scripts Python)</li><li>ArcGIS Pro / ArcMap, ArcGIS Online</li><li>ArcGIS Dashboard</li><li>Leaflet</li></ul>
+      </article>
+      <article class="skill-card">
+        <h3><i class="ph ph-satellite"></i> <span data-i18n="skills_rs">Télédétection et analyse spatiale</span></h3>
+        <ul><li>Google Earth Engine (JavaScript, Python)</li><li>ENVI, Google Earth Pro</li><li>Sentinel-1/2, Landsat, MODIS</li><li>SPI, SPEI, VHI, NDWI, RUSLE</li></ul>
+      </article>
+      <article class="skill-card">
+        <h3><i class="ph ph-database"></i> <span data-i18n="skills_data_col">Collecte de données</span></h3>
+        <ul><li>KoboToolbox / ODK</li><li>ArcGIS Survey123</li><li>SurveyCTO, CommCare</li></ul>
+      </article>
+      <article class="skill-card">
+        <h3><i class="ph ph-chart-line-up"></i> <span data-i18n="skills_analysis">Analyse et visualisation</span></h3>
+        <ul><li>R (tidyverse, sf, terra)</li><li>Python (bases), VBA</li><li>Power BI, Excel, IBM SPSS</li></ul>
+      </article>
+      <article class="skill-card">
+        <h3><i class="ph ph-code"></i> <span data-i18n="skills_dev">Développement</span></h3>
+        <ul><li>PHP, Python, HTML/CSS</li><li>Dart / Flutter</li><li>R Shiny</li></ul>
+      </article>
+      <article class="skill-card">
+        <h3><i class="ph ph-check-circle"></i> <span data-i18n="skills_meal">Évaluation et MEAL</span></h3>
+        <ul><li data-i18n="skills_meal_1">Gestion de projets et suivi-évaluation</li><li data-i18n="skills_meal_2">Échantillonnage</li><li data-i18n="skills_meal_3">Contrôle qualité des données</li><li data-i18n="skills_meal_4">Analyses de besoins multisectoriels</li></ul>
+      </article>
+      <article class="skill-card">
+        <h3><i class="ph ph-hard-drives"></i> <span data-i18n="skills_db">Bases de données</span></h3>
+        <ul><li>PostgreSQL / PostGIS</li><li>MySQL, Access</li></ul>
+      </article>
+      <article class="skill-card">
+        <h3><i class="ph ph-briefcase"></i> <span data-i18n="skills_office">Bureautique et communication</span></h3>
+        <ul><li>Microsoft Office</li><li>SharePoint, Outlook, Teams</li><li>Adobe Illustrator, InDesign, Premiere Pro, Photoshop</li></ul>
+      </article>
+      <article class="skill-card">
+        <h3><i class="ph ph-translate"></i> <span data-i18n="skills_lang">Langues</span></h3>
+        <ul><li data-i18n="lang_fr">Français : courant</li><li data-i18n="lang_en">Anglais : intermédiaire</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== EXPÉRIENCE ============================== -->
+<section id="experience" class="panel">
+  <div class="wrap">
+    <p class="num"><i class="ph ph-briefcase"></i> <span data-i18n="sec_exp">03 / Expérience</span></p>
+    <h2 data-i18n="sec_exp_title">Expérience professionnelle</h2>
+    <ol class="timeline">
+
+      <!-- Job 1 -->
+      <li class="job">
+        <span class="job-logo" aria-hidden="true">A</span>
+        <div class="job-body">
+          <p class="when" data-i18n="job1_date">Novembre 2025 – aujourd'hui</p>
+          <h3 data-i18n="job1_title">Chargé SIG Senior, ACTED/REACH</h3>
+          <p class="lieu"><i class="ph ph-map-pin"></i> Ouagadougou, Burkina Faso</p>
+          <ul>
+            <li data-i18n="job1_task1">Supervision SIG, télédétection et analyse spatiale pour les évaluations (MSNA 2025 et 2026, HSM, RNA 2025, Projet de Renforcement de l'action anticipatoire face aux chocs climatiques).</li>
+            <li data-i18n="job1_task2">Identification, conception et production de cartes thématiques, webmaps et analyses spatiales pour la planification humanitaire (Cluster, OCHA, partenaires ACTED).</li>
+            <li data-i18n="job1_task3">Développement de dashboards interactifs (Shiny R) et d'outils de suivi qualité (scripts de nettoyage, atlas spatial, Power BI, ArcGIS Dashboard).</li>
+            <li data-i18n="job1_task4">Encadrement direct d'un assistant SIG : définition des priorités, suivi des livrables, évaluation des performances et renforcement de compétences.</li>
+          </ul>
+          <details>
+            <summary data-i18n="job1_more">Détail des missions</summary>
+            <ul>
+              <li data-i18n="job1_det1">Gestion de projets SIG, appui à la conception et à la mise en œuvre.</li>
+              <li data-i18n="job1_det2">Identification et sélection des images satellitaires adaptées aux besoins d'analyse (risques climatiques, dégradation des terres et de l'environnement, étalement urbain, occupation/utilisation des sols).</li>
+              <li data-i18n="job1_det3">Soutien à la mise en œuvre des évaluations : échantillonnage, implémentation d'outils de collecte, nettoyage et analyse des données.</li>
+              <li data-i18n="job1_det4">Participation au processus de mise en place d'outils de suivi qualité des données : scripts de nettoyage, cartographies d'itinéraires, atlas de suivi spatial, contrôle quotidien des données terrain.</li>
+              <li data-i18n="job1_det5">Rédaction de termes de référence, protocoles méthodologiques, plans d'analyse, recherche de visa statistique.</li>
+              <li data-i18n="job1_det6">Appui au développement et à la maintenance des bases de données SIG nationales et des produits de webmapping.</li>
+              <li data-i18n="job1_det7">Coordination avec les équipes d'évaluation, le siège IMPACT/REACH, représentation dans les groupes de travail SIG/IM nationaux et définition des protocoles d'analyse.</li>
+              <li data-i18n="job1_det8">Renforcement des capacités des équipes internes et partenaires aux outils SIG, gestion de données, analyses spatiales et outils de visualisation.</li>
+              <li data-i18n="job1_det9">Application rigoureuse des bonnes pratiques de sécurité de l'information : gestion des droits d'accès, protection des données sensibles, contrôle des partages et respect des protocoles de confidentialité.</li>
+            </ul>
+          </details>
+        </div>
+      </li>
+
+      <!-- Job 2 -->
+      <li class="job">
+        <span class="job-logo" aria-hidden="true">A</span>
+        <div class="job-body">
+          <p class="when" data-i18n="job2_date">Juillet 2024 – mars 2025 et juin – octobre 2025</p>
+          <h3 data-i18n="job2_title">Chargé SIG, télédétection et données, ACTED/REACH</h3>
+          <p class="lieu"><i class="ph ph-map-pin"></i> Ouagadougou, Burkina Faso</p>
+          <ul>
+            <li data-i18n="job2_task1">Supervision SIG, télédétection et analyse spatiale pour les évaluations (MSNA 2024-2025, HSM, RNA 2024, Évaluation en santé et nutrition 2024-2025).</li>
+            <li data-i18n="job2_task2">Gestion et analyse de données SIG et télédétection pour la production de cartes thématiques et webmaps pour la planification humanitaire.</li>
+            <li data-i18n="job2_task3">Conception des tableaux de bord (Power BI, R) pour la visualisation des données et la présentation des résultats.</li>
+          </ul>
+          <details>
+            <summary data-i18n="job2_more">Détail des missions</summary>
+            <ul>
+              <li data-i18n="job2_det1">Gestion de projets SIG, appui à la conception et à la mise en œuvre des projets.</li>
+              <li data-i18n="job2_det2">Soutien à la mise en œuvre des évaluations : échantillonnage, implémentation d'outils de collecte, nettoyage et analyse.</li>
+              <li data-i18n="job2_det3">Participation au processus de vérification et de nettoyage de données : mise à disposition d'outils de suivi qualité (scripts, cartes d'itinéraires, atlas, dashboards).</li>
+              <li data-i18n="job2_det4">Renforcement des capacités internes et partenaires aux outils de gestion de données et cartographie.</li>
+              <li data-i18n="job2_det5">Engagement avec les acteurs humanitaires et institutionnels.</li>
+              <li data-i18n="job2_det6">Application rigoureuse des bonnes pratiques de sécurité de l'information : gestion des droits d'accès, protection des données sensibles, contrôle des partages et respect des protocoles de confidentialité.</li>
+            </ul>
+          </details>
+        </div>
+      </li>
+
+      <!-- Job 3 -->
+      <li class="job">
+        <span class="job-logo" aria-hidden="true">A</span>
+        <div class="job-body">
+          <p class="when" data-i18n="job3_date">Mai 2023 – juin 2024</p>
+          <h3 data-i18n="job3_title">Assistant SIG, télédétection et données, ACTED/REACH</h3>
+          <p class="lieu"><i class="ph ph-map-pin"></i> Ouagadougou, Burkina Faso</p>
+          <ul>
+            <li data-i18n="job3_task1">Identification, conception et production de cartes thématiques, webmaps et analyses spatiales pour la planification humanitaire.</li>
+            <li data-i18n="job3_task2">Élaboration et implémentation d'outils de collecte de données et soutien aux évaluations (échantillonnage, nettoyage, analyse).</li>
+            <li data-i18n="job3_task3">Participation à la vérification et au nettoyage des données (remplissage de cleaning log, élaboration d'atlas de suivi spatial).</li>
+            <li data-i18n="job3_task4">Renforcement des capacités internes et partenaires aux outils de gestion de données et cartographie ; stricte confidentialité des données.</li>
+          </ul>
+        </div>
+      </li>
+
+      <!-- Job 4 -->
+      <li class="job job--old">
+        <span class="job-logo" aria-hidden="true">B</span>
+        <div class="job-body">
+          <details>
+            <summary>
+              <span class="when" data-i18n="job4_date">Décembre 2022 – janvier 2023 et mars – mai 2025</span>
+              <h3 data-i18n="job4_title">Agent cartographe, Centre National Baha'i</h3>
+              <p class="lieu"><i class="ph ph-map-pin"></i> Ouagadougou, Burkina Faso</p>
+            </summary>
+            <ul>
+              <li data-i18n="job4_task1">Identification, localisation et représentation spatiale des zones d'intervention.</li>
+              <li data-i18n="job4_task2">Intégration des données de terrain et des informations sectorielles pour visualiser les activités par zone et par type d'intervention.</li>
+              <li data-i18n="job4_task3">Élaboration de cartes analytiques illustrant des indicateurs clés et création de supports visuels pour les rapports et présentations.</li>
+            </ul>
+          </details>
+        </div>
+      </li>
+
+      <!-- Job 5 -->
+      <li class="job job--old">
+        <span class="job-logo" aria-hidden="true">C</span>
+        <div class="job-body">
+          <details>
+            <summary>
+              <span class="when" data-i18n="job5_date">Août – septembre 2021</span>
+              <h3 data-i18n="job5_title">Stagiaire en SIG et télédétection, CREAF/INERA</h3>
+              <p class="lieu"><i class="ph ph-map-pin"></i> <span data-i18n="job5_lieu">Projet RAMSES II · Ouagadougou</span></p>
+            </summary>
+            <ul>
+              <li data-i18n="job5_task1">Inventaire forestier exhaustif : essences locales, répartition, densité, état sanitaire.</li>
+              <li data-i18n="job5_task2">Construction d'une base de données et d'un tableau interactif Excel de saisie et de visualisation.</li>
+              <li data-i18n="job5_task3">Caractérisation et typologie des parcs agroforestiers (structure, composition floristique, usage).</li>
+              <li data-i18n="job5_task4">Rédaction du rapport d'étude final et recommandations techniques.</li>
+            </ul>
+          </details>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================== RÉALISATIONS ============================== -->
+<section id="realisations" class="panel panel--clair">
+  <div class="wrap">
+    <p class="num"><i class="ph ph-folder-open"></i> <span data-i18n="sec_projects">04 / Réalisations</span></p>
+    <h2 data-i18n="sec_projects_title">Projets sélectionnés</h2>
+
+    <div class="filters" role="tablist" aria-label="Filtrer les projets">
+      <button class="filter is-active" type="button" data-filter="all" data-i18n="filter_all">Tout</button>
+      <button class="filter" type="button" data-filter="sig" data-i18n="filter_gis">SIG</button>
+      <button class="filter" type="button" data-filter="teledetection" data-i18n="filter_rs">Télédétection</button>
+      <button class="filter" type="button" data-filter="data" data-i18n="filter_data">Data</button>
+      <button class="filter" type="button" data-filter="dev" data-i18n="filter_dev">Développement</button>
+    </div>
+
+    <div class="works-grid">
+      <!-- Carte 1 : MSNA -->
+      <article class="work-card" data-cat="sig data">
+        <div class="work-card-img">
+          <img src="images/msna-2025.jpg" alt="Aperçu du dashboard MSNA 2025" loading="lazy" onerror="this.remove()">
+        </div>
+        <div class="work-card-body">
+          <p class="tag">ACTED/REACH</p><p class="tag">R Shiny</p><p class="tag">KoboToolbox</p>
+          <h3 data-i18n="proj1_title">MSNA 2024, 2025 &amp; 2026</h3>
+          <p data-i18n="proj1_desc">Échantillonnage spatial, suivi géospatial de la collecte, contrôle qualité et dashboard Shiny R pour la restitution des résultats.</p>
+          <p><a href="#contact" data-i18n="proj1_link">Discuter de ce projet →</a></p>
+        </div>
+      </article>
+
+      <!-- Carte 2 : Préparation aux catastrophes -->
+      <article class="work-card" data-cat="sig data">
+        <div class="work-card-img" style="background: var(--courbe); display: grid; place-items: center; color: #fff; font-size: 3rem;">
+          <i class="ph ph-shield-warning"></i>
+        </div>
+        <div class="work-card-body">
+          <p class="tag">ECHO</p><p class="tag" data-i18n="tag_anticipatory">Action anticipatoire</p>
+          <h3 data-i18n="list1_title">Préparation aux catastrophes au Burkina Faso (2026-2028)</h3>
+          <ul class="tasks" style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--gris);">
+            <li data-i18n="list1_t1">Analyse spatiale et historique des aléas climatiques (sécheresse et inondations).</li>
+            <li data-i18n="list1_t2">Analyse de l'évolution de l'occupation du sol, de l'étalement urbain et des facteurs territoriaux de vulnérabilité.</li>
+            <li data-i18n="list1_t3">Production d'informations géospatiales pour la préparation et l'anticipation des crises.</li>
+          </ul>
+          <p><a href="#contact" data-i18n="proj1_link">Discuter de ce projet →</a></p>
+        </div>
+      </article>
+
+      <!-- Carte 3 : Dédougou -->
+      <article class="work-card" data-cat="sig teledetection">
+        <div class="work-card-img">
+          <img src="images/dedougou-inondation.jpg" alt="Carte des zones inondables de Dédougou" loading="lazy" onerror="this.remove()">
+        </div>
+        <div class="work-card-body">
+          <p class="tag">AHP</p><p class="tag">ArcGIS Pro</p><p class="tag">Google Earth Engine</p>
+          <h3 data-i18n="proj2_title">Zones inondables, Dédougou</h3>
+          <p data-i18n="proj2_desc">Analyse multicritère hiérarchique (AHP) sur 7 facteurs, avec les pluies CHIRPS. Part de la commune : vulnérabilité très faible 8,6 %, faible 19,7 %, modérée 29,7 %, forte 28,1 %, très forte 13,9 %.</p>
+          <p><a href="https://repository.impact-initiatives.org/document/impact/cc0d073d/ABA_DDG_Cartographie-des-zones-susceptibles-dinondation_Sept_2024.pdf" target="_blank" rel="noopener" data-i18n="proj2_link">Lire le rapport →</a></p>
+        </div>
+      </article>
+
+      <!-- Carte 4 : Vidange Pro -->
+      <article class="work-card" data-cat="dev">
+        <div class="work-card-img">
+          <img src="images/vidange-pro.png" alt="Capture d'écran de Vidange Pro" loading="lazy" onerror="this.remove()">
+        </div>
+        <div class="work-card-body">
+          <p class="tag">Flutter</p><p class="tag">App mobile</p><p class="tag">4 rôles</p>
+          <h3>Vidange Pro</h3>
+          <p data-i18n="proj3_desc">Application mobile de gestion de flotte de camions vidangeurs : authentification par rôle, notifications temps réel, supervision complète.</p>
+          <p><a href="#contact" data-i18n="proj3_link">Demander une démo →</a></p>
+        </div>
+      </article>
+    </div>
+
+    <details class="works-more">
+      <summary data-i18n="more_projects">Voir les autres projets (8)</summary>
+      <ul class="works">
+        <li>
+          <h3 data-i18n="list2_title">Évaluations rapides intégrées en santé et nutrition (2024-2026)</h3>
+          <p class="tags">ACTED/REACH · KoboToolbox · <span data-i18n="tag_spatial">Suivi spatial</span></p>
+          <ul class="tasks">
+            <li data-i18n="list2_t1">Codage et implémentation des outils KoboToolbox.</li>
+            <li data-i18n="list2_t2">Échantillonnage spatial et suivi spatial de la collecte.</li>
+            <li data-i18n="list2_t3">Production et mise à jour des cartes opérationnelles.</li>
+          </ul>
+        </li>
+        <li>
+          <h3 data-i18n="list3_title">Recherche et publication scientifique</h3>
+          <p class="tags"><span data-i18n="tag_journal">Revue Géotrope</span> · <span data-i18n="list3_sub">Collaboration avec Dr Aude NIKIEMA, INSS</span></p>
+          <p><strong data-i18n="list3_quote">« Recourir aux soins dans un contexte de mobilité forcée : les personnes déplacées internes (PDI) à Ouagadougou »</strong></p>
+          <details>
+            <summary data-i18n="list3_summary">Lire le résumé</summary>
+            <p data-i18n="list3_desc">Au Burkina Faso, la capitale accueille depuis plusieurs années un nouveau profil de migrants : les PDI, qui ont fui leur village en raison de la dégradation sécuritaire du pays depuis 2015. L'article éclaire les pratiques de soins de ces populations à travers une méthodologie qualitative. L'automédication demeure sur les sites d'arrivée, alors que la consultation du médecin traditionnel disparaît au profit du médecin conventionnel. Le renoncement aux soins est également observé, expliqué par le manque d'insertion urbaine, la construction de réseaux sociaux précaires et de faibles moyens financiers.</p>
+            <p class="tags"><span data-i18n="list3_keywords">Mots clés : Burkina Faso, Ouagadougou, recours aux soins, PDI, offre de soins</span></p>
+            <p><a href="https://www.revuegeotrope.com/wp-content/uploads/2026/01/18-Article-DAMIBA-NIKIEMA.pdf" target="_blank" rel="noopener" data-i18n="list3_link">Lire l'article complet</a></p>
+          </details>
+        </li>
+        <li>
+          <h3 data-i18n="list4_title">Évaluation territoriale à Dédougou (ABA-2024)</h3>
+          <p class="tags">USAID · <span data-i18n="tag_livelihoods">Moyens de subsistance</span></p>
+          <ul class="tasks">
+            <li data-i18n="list4_t1">Implémentation du formulaire KoboToolbox.</li>
+            <li data-i18n="list4_t2">Analyse spatiale de l'accès aux infrastructures (santé, éducation, marché).</li>
+            <li data-i18n="list4_t3">Analyse de la dynamique de l'occupation des terres.</li>
+            <li data-i18n="list4_t4">Analyse de la susceptibilité aux inondations et cartographie de l'expansion urbaine.</li>
+          </ul>
+        </li>
+        <li>
+          <h3 data-i18n="list5_title">Évolution de l'occupation des terres, Dédougou (2017-2023)</h3>
+          <p class="tags">Sentinel-2 · <span data-i18n="tag_supervised">Classification supervisée</span></p>
+          <p data-i18n="list5_desc">Cartographie multi-temporelle à partir d'images Sentinel-2 sur trois dates (2017, 2020, 2023), avec classification supervisée par maximum de vraisemblance et validation de terrain.</p>
+          <details>
+            <summary data-i18n="list5_summary">Méthodologie et rapport</summary>
+            <ul class="tasks">
+              <li data-i18n="list5_t1">Classification supervisée d'images satellitaires (Landsat, Sentinel).</li>
+              <li data-i18n="list5_t2">Validation terrain avec points de contrôle.</li>
+              <li data-i18n="list5_t3">Analyse diachronique sur trois années et statistiques de changement.</li>
+            </ul>
+            <p><a href="https://repository.impact-initiatives.org/document/impact/72f99598/ABA-DDG_Occupation_des_terres_Juillet-2024.pdf" target="_blank" rel="noopener" data-i18n="list5_link">Voir le rapport complet</a></p>
+          </details>
+        </li>
+        <li>
+          <h3 data-i18n="list6_title">Cartographie de l'étalement urbain de plusieurs villes du Burkina Faso</h3>
+          <p class="tags">WorldView · ArcGIS Pro</p>
+          <p data-i18n="list6_desc">Digitalisation des nouvelles constructions à partir d'images WorldView, pour mesurer l'étalement urbain et anticiper les besoins en infrastructures (eau, électricité, santé).</p>
+          <details>
+            <summary data-i18n="list6_summary">Villes, périodes et méthodologie</summary>
+            <ul class="tasks">
+              <li>Tougan : 2018 à 2024 (Sourou)</li>
+              <li>Dédougou : 2019 à 2022 (Boucle du Mouhoun)</li>
+              <li>Kaya : 2018 à 2023 (Kuilsé)</li>
+              <li>Boussouma : 2017 à 2023 (Kuilsé)</li>
+              <li>Kongoussi : 2017 à 2023 (Kuilsé)</li>
+              <li>Pouytenga : 2017 à 2023 (Nakambé)</li>
+              <li>Koupéla : 2017 à 2023 (Nakambé)</li>
+            </ul>
+            <p data-i18n="list6_p">Digitalisation manuelle ou traitement automatique selon la qualité des images sous ArcGIS Pro ; acquisition et préparation des images, détection des limites urbaines, analyse spatio-temporelle, production de cartes.</p>
+          </details>
+        </li>
+        <li>
+          <h3 data-i18n="list7_title">Application Shiny R d'échantillonnage</h3>
+          <p class="tags">R Shiny · <span data-i18n="tag_stats">Statistiques</span></p>
+          <p data-i18n="list7_desc">Outil de calcul de taille d'échantillon (Cochran, stratifié, grappes, systématique, Swartz, puissance statistique) avec marge d'erreur, intervalle de confiance, proportion attendue et marge de sécurité.</p>
+          <p><a href="https://tech-gis.shinyapps.io/shiny_sampling_tool/" target="_blank" rel="noopener" data-i18n="list7_link">Ouvrir l'application →</a></p>
+        </li>
+        <li>
+          <h3 data-i18n="list8_title">Cartographie et caractérisation des parcs agroforestiers à Yilou (RAMSES II, 2021)</h3>
+          <p class="tags"><span data-i18n="tag_eu">Union européenne</span> · <span data-i18n="tag_agro">Agroforesterie</span></p>
+          <ul class="tasks">
+            <li data-i18n="list8_t1">Inventaire forestier dans les parcs agroforestiers identifiés à Yilou (Centre-Nord).</li>
+            <li data-i18n="list8_t2">Identification des parcs par images satellites et tracé des centroïdes des unités d'échantillonnage.</li>
+            <li data-i18n="list8_t3">Relevés GPS (Garmin 64s) des points et tracés.</li>
+          </ul>
+        </li>
+        <li>
+          <h3 data-i18n="list9_title">Autres travaux</h3>
+          <p class="tags"><span data-i18n="tag_research">Recherche</span> · <span data-i18n="tag_rs">Télédétection</span> · Python</p>
+          <ul class="tasks">
+            <li data-i18n="list9_t1">Susceptibilité aux inondations dans les communes de Di et Sônô (AHP, combinaison linéaire pondérée).</li>
+            <li data-i18n="list9_t2">Méthodologie d'analyse de la sécheresse (SPI, SPEI, VCI) pour Arbinda, Partiaga et Kompienga.</li>
+            <li data-i18n="list9_t3">Chaîne automatisée d'extraction d'emprises de bâtiments et de détection des changements.</li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+
+    <h3 class="map-title" data-i18n="map_title">Villes étudiées pour l'étalement urbain</h3>
+    <div id="carte" role="img" aria-label="Carte des villes étudiées pour l'étalement urbain au Burkina Faso"></div>
+    <p class="note" data-i18n="map_note">La taille des cercles est proportionnelle à la population en 2022.</p>
+  </div>
+</section>
+
+<!-- ============================== FORMATION ============================== -->
+<section id="formation" class="panel">
+  <div class="wrap">
+    <p class="num"><i class="ph ph-graduation-cap"></i> <span data-i18n="sec_edu">05 / Formation</span></p>
+    <h2 data-i18n="sec_edu_title">Formation et certifications</h2>
+    <div class="two">
+      <div>
+        <h3 data-i18n="edu_academic">Formation académique</h3>
+        <ol class="timeline">
+          <li>
+            <p class="when">2020 – 2023</p>
+            <h3 data-i18n="edu_master_title">Master professionnel SIG et télédétection (SIG-AGEDD)</h3>
+            <p data-i18n="edu_master_desc">Aménagement, gestion de l'environnement et développement durable. Université Joseph KI-ZERBO. Mention bien (17/20).</p>
+          </li>
+          <li>
+            <p class="when">2016 – 2018</p>
+            <h3 data-i18n="edu_licence_title">Licence en géographie</h3>
+            <p data-i18n="edu_licence_desc">Université Norbert Zongo.</p>
+          </li>
+          <li>
+            <p class="when">2012 – 2015</p>
+            <h3 data-i18n="edu_bac_title">Baccalauréat, série D</h3>
+            <p data-i18n="edu_bac_desc">Lycée provincial du Kourtienga.</p>
+          </li>
+        </ol>
+      </div>
+      <div>
+        <h3 data-i18n="edu_certs">Certifications</h3>
+        <ul class="plain">
+          <li><strong data-i18n="cert1_t">Développement mobile, niveau avancé</strong><br><span data-i18n="cert1_d">OIF, projet D-CLIC · août – septembre 2025</span></li>
+          <li><strong data-i18n="cert2_t">Développement mobile, niveau intermédiaire</strong><br><span data-i18n="cert2_d">OIF, projet D-CLIC · mai – juin 2025</span></li>
+          <li><strong data-i18n="cert3_t">Rédiger et publier un article scientifique</strong><br><span data-i18n="cert3_d">France Université Numérique, IRD · juillet 2025</span></li>
+          <li><strong data-i18n="cert4_t">Fondements de l'action humanitaire, suivi-évaluation, redevabilité et apprentissage</strong><br><span data-i18n="cert4_d">Cornerstone OnDemand Foundation · février – mars 2025</span></li>
+          <li><strong data-i18n="cert5_t">Introduction à la statistique avec R</strong><br><span data-i18n="cert5_d">Université Paris-Saclay · septembre – octobre 2024</span></li>
+          <li><strong data-i18n="cert6_t">The Data Scientist's Toolbox</strong><br><span data-i18n="cert6_d">Université Johns Hopkins · février – mai 2024</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CONTACT ============================== -->
+<section id="contact" class="panel panel--sombre">
+  <div class="wrap">
+    <p class="num"><i class="ph ph-envelope"></i> <span data-i18n="sec_contact">06 / Contact</span></p>
+    <h2 data-i18n="sec_contact_title">Contact et références</h2>
+    <div class="two">
+      <div>
+        <h3 data-i18n="contact_coords">Coordonnées</h3>
+        <ul class="plain">
+          <li><i class="ph ph-map-pin"></i> <span data-i18n="contact_loc">Ouagadougou, Burkina Faso</span></li>
+          <li>
+            <i class="ph ph-address-book"></i>
+            <div class="contact-inline">
+              <a href="mailto:faisaledamiba@gmail.com"><i class="ph ph-envelope-simple"></i> faisaledamiba@gmail.com</a>
+              <span class="separator">·</span>
+              <a href="tel:+22671021300"><i class="ph ph-phone"></i> +226 71 02 13 00</a> / <a href="tel:+22667424269">67 42 42 69</a>
+            </div>
+          </li>
+        </ul>
+        <ul class="socials">
+          <li><a href="https://www.linkedin.com/in/fa%C3%AFsale-damiba-61b555154/" rel="me" target="_blank"><i class="ph ph-linkedin-logo"></i> LinkedIn</a></li>
+          <li><a href="https://github.com/Litlewiz" rel="me" target="_blank"><i class="ph ph-github-logo"></i> GitHub</a></li>
+          <li><a href="https://youtube.com/@techsig226" rel="me" target="_blank"><i class="ph ph-youtube-logo"></i> YouTube</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=100082958875395" rel="me" target="_blank"><i class="ph ph-facebook-logo"></i> Facebook</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="contact_refs">Références</h3>
+        <ul class="plain">
+          <li>
+            <i class="ph ph-user"></i>
+            <div>
+              <strong>Milse NZINGOU</strong>
+              <span class="ref-title" data-i18n="ref1">Senior Data & GIS Officer, World Health Organization</span>
+              <div class="contact-inline">
+                <a href="mailto:milse.nzingoumou@who.int"><i class="ph ph-envelope-simple"></i> milse.nzingoumou@who.int</a>
+                <span class="separator">·</span>
+                <a href="tel:+2426703610"><i class="ph ph-phone"></i> +242 670 36 10</a> / <a href="tel:+22604668531">+226 04 66 85 31</a>
+              </div>
+            </div>
+          </li>
+          <li>
+            <i class="ph ph-user"></i>
+            <div>
+              <strong>Jacques 1er Jumeau QUEDRAOGO</strong>
+              <span class="ref-title" data-i18n="ref2">Data Analyst Specialist, Humanity & Inclusion (Antananarivo)</span>
+              <div class="contact-inline">
+                <a href="mailto:ouedraogojacques1er@gmail.com"><i class="ph ph-envelope-simple"></i> ouedraogojacques1er@gmail.com</a>
+                <span class="separator">·</span>
+                <a href="tel:+22677660344"><i class="ph ph-phone"></i> +226 77 66 03 44</a> / <a href="tel:+22670073991">70 07 39 91</a>
+              </div>
+            </div>
+          </li>
+          <li>
+            <i class="ph ph-user"></i>
+            <div>
+              <strong>Hermann PEHAN</strong>
+              <span class="ref-title" data-i18n="ref3">Senior Data Officer, IMPACT Initiatives (RCA)</span>
+              <div class="contact-inline">
+                <a href="mailto:pehanb@mail.com"><i class="ph ph-envelope-simple"></i> pehanb@mail.com</a>
+                <span class="separator">·</span>
+                <a href="tel:+22679532976"><i class="ph ph-phone"></i> +226 79 53 29 76</a> / <a href="tel:+22671331292">71 33 12 92</a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <form id="formulaire" class="form" novalidate>
+      <h3 data-i18n="form_title">Envoyer un message</h3>
+      <div class="form-row">
+        <label><span data-i18n="form_name">Nom complet *</span><input name="nom" required autocomplete="name"></label>
+        <label><span data-i18n="form_email">E-mail *</span><input name="email" type="email" required autocomplete="email"></label>
+      </div>
+      <label><span data-i18n="form_subject">Sujet *</span><input name="sujet" required></label>
+      <label><span data-i18n="form_message">Message *</span><textarea name="message" rows="5" required></textarea></label>
+      <button class="btn" type="submit"><i class="ph ph-paper-plane-right"></i> <span data-i18n="form_submit">Envoyer le message</span></button>
+      <p class="form-status" id="retour" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>Faisale DAMIBA</strong> · <span data-i18n="footer_role">Spécialiste SIG & Télédétection · Ouagadougou, Burkina Faso</span></p>
+  <p><a href="#accueil" data-i18n="nav_accueil">Accueil</a> · <a href="#competences" data-i18n="nav_competences">Compétences</a> · <a href="#experience" data-i18n="nav_experience">Expérience</a> · <a href="#realisations" data-i18n="nav_realisations">Réalisations</a> · <a href="#contact" data-i18n="nav_contact">Contact</a></p>
+  <p><a class="btn" href="cv-faisale-damiba.pdf" download><i class="ph ph-download-simple"></i> <span data-i18n="hero_cv">Télécharger mon CV (PDF)</span></a></p>
+  <p>© <span id="annee">2026</span> Faisale DAMIBA. <span data-i18n="footer_rights">Tous droits réservés.</span></p>
+</footer>
+
+<div class="lang-switch" role="group" aria-label="Choix de la langue">
+  <button type="button" data-lang="fr" class="is-active">FR</button>
+  <button type="button" data-lang="en">EN</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
